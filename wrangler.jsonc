@@ -1,5 +1,5 @@
 {
-  "name": "bureau-of-lost-pages",
+  "name": "harshbhx-404-bureau",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
