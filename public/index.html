@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bureau of Lost Pages</title>
+<meta name="description" content="A small museum of original, animated 404 pages. Every specimen is a real page you can link to. Wander off to any unknown URL and the Bureau will hand you one at random.">
+<meta property="og:title" content="Bureau of Lost Pages"><meta property="og:description" content="A museum of original, animated 404 pages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b4452c'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' font-weight='700' fill='white' text-anchor='middle'%3E404%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/shared.css">
+<style>
+header{max-width:960px;margin:0 auto;padding:56px 16px 24px}
+.stamp{display:inline-block;border:3px solid var(--accent);color:var(--accent);padding:2px 12px;border-radius:6px;font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.18em;transform:rotate(-3deg);margin-bottom:14px}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+header p{max-width:56ch;color:var(--mute);font-size:18px;margin:0 0 20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;font:14px ui-monospace,Menlo,monospace}
+.cta a,.cta button{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none;cursor:pointer;font:inherit}
+.cta a.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta a:hover,.cta button:hover{border-color:var(--accent)}
+.cab{max-width:960px;margin:8px auto 0;padding:0 16px 72px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.dr{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--ink);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.dr:hover,.dr:focus-visible{transform:translateY(4px);box-shadow:0 2px 0 var(--ink);outline:none}
+.tab{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:2px solid var(--ink);font:12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.tab b{background:var(--paper);border:1px solid var(--ink);padding:1px 8px;border-radius:3px}
+.prev{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg);border-bottom:2px solid var(--ink)}
+.prev iframe{position:absolute;inset:0;width:400%;height:400%;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
+.info{padding:12px 14px 14px}.info h2{font-size:19px;margin:0 0 2px}.info p{margin:0;color:var(--mute);font-size:14px}
+.handle{display:block;width:60px;height:10px;margin:0 auto 10px;border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
+footer{text-align:center;color:var(--mute);font:13px ui-monospace,Menlo,monospace;padding:0 16px 120px}
+</style></head>
+<body>
+<header>
+<span class="stamp">CLASSIFIED: LOST</span>
+<h1>Bureau of Lost Pages</h1>
+<p>A small archive of original, animated 404 pages. Each drawer holds one specimen, and each specimen is a real page you can link to. Type any address that does not exist and the Bureau will hand you one at random.</p>
+<div class="cta"><a class="p" href="/random" data-random>Pull a random drawer</a><a id="lost" href="/this-page-does-not-exist">Get lost on purpose</a><button type="button" data-theme-toggle aria-label="Toggle light or dark">Theme</button></div>
+</header>
+<main class="cab" id="cab" aria-label="Specimen drawers"></main>
+<footer>Filed by <a href="https://harshbhx.cv">harshbhx</a> · <a href="https://github.com/harshbhx/404-bureau">source</a> · every illustration is original</footer>
+<script src="/assets/shared.js"></script>
+<script>
+fetch('/designs.json').then(r=>r.json()).then(l=>{
+  var c=document.getElementById('cab');
+  c.innerHTML=l.map(function(s){return '<a class="dr" href="/d/'+s.slug+'"><div class="tab"><span>Drawer</span><b>No. '+s.no+'</b></div><div class="prev"><iframe src="/d/'+s.slug+'" loading="lazy" tabindex="-1" title="" aria-hidden="true"></iframe></div><div class="info"><span class="handle"></span><h2>'+s.title+'</h2><p>'+s.caption+'</p></div></a>'}).join('');
+});
+</script></body></html>

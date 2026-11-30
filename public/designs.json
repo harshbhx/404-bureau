@@ -1,0 +1,72 @@
+[
+ {
+  "slug": "misfiled",
+  "no": "001",
+  "title": "Misfiled",
+  "sub": "A clerk put this page in the wrong drawer. The drawer has been closed.",
+  "caption": "Drawers, slow and apologetic"
+ },
+ {
+  "slug": "lighthouse",
+  "no": "002",
+  "title": "Lost at Sea",
+  "sub": "This page drifted past the last lighthouse. The beam is still looking.",
+  "caption": "A very patient beam"
+ },
+ {
+  "slug": "event-horizon",
+  "no": "003",
+  "title": "Past the Event Horizon",
+  "sub": "Whatever was here has been stretched very thin and is not coming back.",
+  "caption": "Spaghettified content"
+ },
+ {
+  "slug": "unplugged",
+  "no": "004",
+  "title": "Unplugged",
+  "sub": "The page is fine. Somebody tripped on the cord.",
+  "caption": "Intermittent connection"
+ },
+ {
+  "slug": "paper-plane",
+  "no": "005",
+  "title": "Flight Cancelled",
+  "sub": "This page took off without a destination. It is still in the air.",
+  "caption": "Looping indefinitely"
+ },
+ {
+  "slug": "out-to-lunch",
+  "no": "006",
+  "title": "Back in 5 Minutes",
+  "sub": "The page left a sign on the door in 2019.",
+  "caption": "Sign status: unchanged"
+ },
+ {
+  "slug": "static",
+  "no": "007",
+  "title": "Signal Lost",
+  "sub": "Please stand by. The page you wanted is on another channel.",
+  "caption": "Colour bars, mostly"
+ },
+ {
+  "slug": "radar",
+  "no": "008",
+  "title": "No Echo",
+  "sub": "We pinged the page. Nothing came back but the sweep.",
+  "caption": "Range: unknown"
+ },
+ {
+  "slug": "shredder",
+  "no": "009",
+  "title": "Shredded",
+  "sub": "A page was here. The office shredder had other plans.",
+  "caption": "Confidential, formerly"
+ },
+ {
+  "slug": "typewriter",
+  "no": "010",
+  "title": "Never Written",
+  "sub": "The author stared at the blank page and went for a walk.",
+  "caption": "Draft 0, cursor blinking"
+ }
+]
