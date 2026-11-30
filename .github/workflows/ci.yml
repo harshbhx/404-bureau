@@ -1,0 +1,66 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Validate JSON and designs list
+        run: |
+          node -e '
+          const l=require("./public/designs.json");const fs=require("fs");
+          if(l.length<8)throw new Error("need at least 8 designs");
+          for(const s of l){if(!fs.existsSync(`public/d/${s.slug}.html`))throw new Error("missing "+s.slug)}
+          console.log(l.length+" designs ok")'
+      - name: Start worker locally
+        run: |
+          npx -y wrangler@4 dev --port 8787 > wrangler.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf localhost:8787/ >/dev/null && break; sleep 2; done
+          cat wrangler.log | tail -5
+      - name: HTTP status checks
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8787/)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8787/d/misfiled)" = 200
+          for p in /nope /a/b/c /wp-admin.php; do
+            code=$(curl -s -o body.html -w '%{http_code}' localhost:8787$p)
+            test "$code" = 404 || { echo "$p -> $code"; exit 1; }
+            grep -q '<h1 class="t">' body.html || { echo "$p has no design"; exit 1; }
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8787/random)" = 302
+          echo all good
+      - name: Screenshots
+        run: |
+          mkdir shots && cd shots && npm init -y >/dev/null && npm i playwright@1.49.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cat > shot.mjs <<'JS'
+          import { chromium } from "playwright";
+          import fs from "fs";
+          const list = JSON.parse(fs.readFileSync("../public/designs.json"));
+          const b = await chromium.launch();
+          const errors = [];
+          for (const [name, vp, scheme] of [["desktop-light",{width:1280,height:800},"light"],["mobile-dark",{width:390,height:780},"dark"]]) {
+            const ctx = await b.newContext({ viewport: vp, colorScheme: scheme });
+            const p = await ctx.newPage();
+            p.on("pageerror", e => errors.push(e.message));
+            const paths = ["/", ...list.map(s => "/d/" + s.slug)];
+            for (const path of paths) {
+              await p.goto("http://localhost:8787" + path); await p.waitForTimeout(1800);
+              const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+              if (w > 1) errors.push(`${path} ${name} overflows by ${w}px`);
+              await p.screenshot({ path: `${name}-${path === "/" ? "index" : path.slice(3)}.png` });
+            }
+            await ctx.close();
+          }
+          await b.close();
+          if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
+          JS
+          node shot.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: shots/*.png }
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: "public\nsrc\nwrangler.jsonc" }
